@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>flying bird</title>
+</head>
+<body>
+    <style>
+        body{
+            background-color: blue;
+            margin: 10;
+            overflow: hidden;
+        }
+        bird{
+position: absolute;
+font-size: 50px;
+
+        }
+    </style>
+    <div id ="bird" class ="bird"></div>
+    <video width="100%" controls>
+        <source src="18217550-uhd_3840_2160_60fps.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <script>
+        let bird=document.getElementById("bird");
+        let x=10;
+        let y=50;
+        function fly()
+        {
+            x += 2;
+            y += Math.sin(x/20)*2;
+            bird.style.left =x +"px";
+            bird.style.top =y + "px";
+            if(x>window.innerwidth){
+                x = -50;
+            }
+            requestinganimationframe(fly);
+
+
+
+        }fly()
+    </script>
+    
+</body>
+</html>
